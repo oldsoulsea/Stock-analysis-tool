@@ -1,0 +1,440 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #0f1117;
+  color: #e1e4e8;
+  min-height: 100vh;
+}
+
+.app-header {
+  background: #161b22;
+  border-bottom: 1px solid #30363d;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-header h1 {
+  font-size: 1.4rem;
+  color: #58a6ff;
+}
+
+.tab-nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tab-btn {
+  background: transparent;
+  border: 1px solid #30363d;
+  color: #8b949e;
+  padding: 0.5rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.tab-btn:hover {
+  color: #e1e4e8;
+  border-color: #58a6ff;
+}
+
+.tab-btn.active {
+  background: #58a6ff;
+  color: #0f1117;
+  border-color: #58a6ff;
+  font-weight: 600;
+}
+
+.app-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Cards */
+.card {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.card h2 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: #58a6ff;
+}
+
+.card h3 {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+  color: #c9d1d9;
+}
+
+/* Inputs */
+input[type="text"],
+input[type="number"],
+select {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  color: #e1e4e8;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #58a6ff;
+}
+
+/* Buttons */
+.btn {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: #238636;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #2ea043;
+}
+
+.btn-secondary {
+  background: #21262d;
+  color: #c9d1d9;
+  border: 1px solid #30363d;
+}
+
+.btn-secondary:hover {
+  background: #30363d;
+}
+
+.btn-blue {
+  background: #1f6feb;
+  color: #fff;
+}
+
+.btn-blue:hover {
+  background: #388bfd;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid #21262d;
+}
+
+th {
+  color: #8b949e;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Score badge */
+.score-badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.score-high {
+  background: #23863620;
+  color: #3fb950;
+}
+
+.score-mid {
+  background: #d29a0020;
+  color: #d29922;
+}
+
+.score-low {
+  background: #f8514920;
+  color: #f85149;
+}
+
+/* Toggle */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #21262d;
+}
+
+.toggle-row:last-child {
+  border-bottom: none;
+}
+
+.toggle-label {
+  flex: 1;
+}
+
+.toggle-label .name {
+  font-weight: 600;
+  color: #c9d1d9;
+}
+
+.toggle-label .note {
+  font-size: 0.8rem;
+  color: #8b949e;
+}
+
+.toggle-label .example {
+  font-size: 0.75rem;
+  color: #58a6ff;
+}
+
+.toggle-switch {
+  width: 44px;
+  height: 24px;
+  background: #21262d;
+  border-radius: 12px;
+  position: relative;
+  cursor: pointer;
+  border: 1px solid #30363d;
+  transition: background 0.2s;
+  flex-shrink: 0;
+  margin-left: 1rem;
+}
+
+.toggle-switch.on {
+  background: #238636;
+  border-color: #238636;
+}
+
+.toggle-switch::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  border-radius: 50%;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.2s;
+}
+
+.toggle-switch.on::after {
+  transform: translateX(20px);
+}
+
+/* Metric row */
+.metric-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #21262d;
+}
+
+.metric-value {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.metric-pass {
+  color: #3fb950;
+}
+
+.metric-fail {
+  color: #f85149;
+}
+
+.metric-na {
+  color: #8b949e;
+}
+
+/* Loading */
+.loading {
+  text-align: center;
+  padding: 2rem;
+  color: #8b949e;
+}
+
+.error {
+  color: #f85149;
+  padding: 1rem;
+}
+
+/* Search results */
+.search-results {
+  margin-top: 0.5rem;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.search-result-item {
+  padding: 0.6rem 0.75rem;
+  cursor: pointer;
+  border-bottom: 1px solid #21262d;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.15s;
+}
+
+.search-result-item:hover {
+  background: #1f6feb20;
+}
+
+.search-result-item:last-child {
+  border-bottom: none;
+}
+
+.ticker-tag {
+  font-weight: 700;
+  color: #58a6ff;
+  margin-right: 0.75rem;
+}
+
+/* Projection cards */
+.projection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1rem;
+}
+
+.projection-card {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.projection-card h3 {
+  font-size: 0.95rem;
+  color: #58a6ff;
+  margin-bottom: 0.75rem;
+}
+
+.price-highlight {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #3fb950;
+}
+
+.price-highlight.negative {
+  color: #f85149;
+}
+
+.assumption-list {
+  list-style: none;
+  padding: 0;
+}
+
+.assumption-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.3rem 0;
+  font-size: 0.85rem;
+  color: #8b949e;
+}
+
+.assumption-list li span:last-child {
+  color: #c9d1d9;
+  font-weight: 600;
+}
+
+/* Stock info banner */
+.stock-banner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.stock-banner .name {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.stock-banner .ticker {
+  color: #58a6ff;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.stock-banner .price {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.stock-banner .sector {
+  font-size: 0.85rem;
+  color: #8b949e;
+}
+
+/* Inline form */
+.inline-form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.inline-form input {
+  max-width: 300px;
+}
+
+/* Scored stocks list */
+.scored-list {
+  margin-top: 1rem;
+}
+
+.scored-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: #0d1117;
+  border: 1px solid #21262d;
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+}
+
+.scored-item .left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.scored-item .right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
